@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mitgo-verification" content="082155f3-d79c-41b4-bba6-fa535c4b7a5d" />
+<title>ValidaCupom</title>
+<meta name="description" content="ValidaCupom mostra só os cupons do Mercado Livre e da Shopee que valem para o seu perfil e o seu produto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<style>
+/* VOICE everyday product site: confiante, direto, sem exageros
+   IDEA um cupom de papel destacável: picote tracejado, canto recortado, código em letras de forma
+   PICTURE o resultado do app (cartão "96% de chance") dentro de um celular, ao lado do ticket da marca
+   COLOUR fundo azul #2563EB no primeiro bloco, branco depois, verde #059669 como acento de "validado"
+   TYPE Outfit 700 (marca e títulos) + Inter (texto)
+   LAYOUT laptop: texto à esquerda, celular à direita sobre faixa azul; celular: título, celular, botões */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f172a,#e8eef8);--soft:light-dark(#475569,#a9b6c9);--line:light-dark(#e2e8f0,#22304a);--panel:light-dark(#f8fafc,#111b2e);--blue:#2563eb;--blue-d:#1d4ed8;--green:light-dark(#059669,#34d399);--green-bg:light-dark(#ecfdf5,#0d2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.brand{font-family:Outfit,Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
+.brand b{color:var(--green);font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.top .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:20px;margin-right:auto}
+.top .logo img{width:32px;height:32px}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{padding:10px 12px;border-radius:999px;text-decoration:none;color:var(--soft);font-weight:600;font-size:14px}
+.top nav a[aria-current=page]{background:light-dark(#dbeafe,#16264a);color:light-dark(#1e3a8a,#c7d7ff)}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-family:Outfit,Inter,sans-serif;font-size:clamp(36px,5.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.hero p{font-size:18px;max-width:34em;margin:0 0 24px;color:#e3ecff}
+.ticket{width:min(200px,46%);margin-bottom:22px;padding:14px 18px;background:#fff;border-radius:24px;box-shadow:0 14px 30px rgba(15,23,42,.22)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.light{background:#fff;color:var(--blue-d)}
+.soon{font-size:14px;color:#dbe7ff}
+.phone{justify-self:center;width:min(320px,100%);border-radius:40px;padding:12px;background:#0f172a;box-shadow:0 30px 60px rgba(15,23,42,.35)}
+.screen{border-radius:30px;background:#f8fafc;color:#0f172a;padding:18px 14px 16px;display:grid;gap:12px;font-size:13px}
+.screen .bar{display:flex;justify-content:space-between;font-weight:600;color:#475569;font-size:12px}
+.screen h2{margin:0;font-size:16px}
+.prod{display:flex;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px}
+.prod .thumb{flex:none;width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#e2e8f0,#cbd5e1)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:#fef9c3;color:#2d3277}
+.card{border:2px solid #059669;border-radius:16px;overflow:hidden;background:#fff}
+.card .head{background:#ecfdf5;padding:10px 12px;color:#065f46;font-weight:700}
+.meter{height:7px;border-radius:4px;background:#a7f3d0;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:96%;background:#059669;border-radius:4px}
+.card .body{padding:12px;display:grid;gap:8px}
+.code{justify-self:start;font:700 17px/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;border:1.5px dashed #059669;border-radius:8px;padding:6px 10px;background:#f8fafc}
+.final{font-family:Outfit,Inter,sans-serif;font-size:28px;font-weight:700;color:#047857;line-height:1.1}
+.final s{font-family:Inter,sans-serif;font-size:13px;font-weight:400;color:#64748b;margin-left:6px}
+.copy{background:#2563eb;color:#fff;border-radius:999px;text-align:center;font-weight:700;padding:11px}
+h2.sec{font-family:Outfit,Inter,sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--soft);max-width:40em;margin:0 0 28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px}
+.step::after{content:"";position:absolute;left:18px;right:18px;top:-1px;border-top:2px dashed color-mix(in srgb,var(--blue) 45%,transparent)}
+.step h3{margin:0 0 6px;font-size:18px}
+.step p{margin:0;color:var(--soft)}
+.step .n{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-weight:700;margin-bottom:12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.note{border-radius:18px;padding:20px;border:1px solid var(--line)}
+.note.green{background:var(--green-bg);border-color:transparent}
+.note h3{margin:0 0 6px;font-size:17px}
+.note p{margin:0;color:var(--soft)}
+.doc{max-width:760px}
+.doc h2{font-family:Outfit,Inter,sans-serif;font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.doc h3{font-size:19px;margin:28px 0 8px}
+.doc p,.doc li{color:var(--ink)}
+.doc ul{padding-left:20px}
+.doc li{margin-bottom:6px}
+.meta{color:var(--soft);font-size:14px;margin:0 0 20px}
+.fill{background:light-dark(#fef3c7,#3a2c06);padding:0 4px;border-radius:4px;font-weight:600}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer a{color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(300px,100%)}.steps{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.meter i{animation:fill 1.2s ease-out}@keyframes fill{from{width:0}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo brand" href="#inicio"><img src="app-icon.png" alt="" width="32" height="32"><span>Valida<b>Cupom</b></span></a>
+    <nav aria-label="Páginas">
+      <a href="#inicio" data-view="inicio">Início</a>
+      <a href="#privacidade" data-view="privacidade">Privacidade</a>
+      <a href="#excluir-conta" data-view="excluir-conta">Excluir conta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ INÍCIO ============ -->
+<section data-page="inicio">
+  <div class="band hero">
+    <div class="wrap">
+      <div>
+        <img class="ticket" src="logo-mark.png" alt="Logo do ValidaCupom: um cupom com um sinal de verificado" width="396" height="275">
+        <h1>Use só cupons que realmente funcionam</h1>
+        <p>Compartilhe um produto do Mercado Livre ou da Shopee com o ValidaCupom e veja, em segundos, quais cupons valem para você e para aquele produto. Sem testar código por código no checkout.</p>
+        <div class="cta">
+          <a class="btn light" href="#como-funciona">Como funciona</a>
+          <span class="soon">App para Android em breve na Google Play.</span>
+        </div>
+      </div>
+      <div class="phone" aria-label="Exemplo da tela de resultado do app">
+        <div class="screen">
+          <div class="bar"><span>9:41</span><span>Resultados</span></div>
+          <div class="prod">
+            <div class="thumb" aria-hidden="true"></div>
+            <div><span class="pill">Mercado Livre</span><div style="font-weight:600;margin-top:4px">Fone Bluetooth com cancelamento de ruído</div><div>Preço atual <b>R$ 449,90</b></div></div>
+          </div>
+          <div class="card">
+            <div class="head">96% de chance de funcionar<div class="meter"><i></i></div></div>
+            <div class="body">
+              <div class="code">MELIEI8</div>
+              <div class="final">R$ 409,90<s>R$ 449,90</s></div>
+              <div style="color:#475569">Compra acima de R$ 399 · confirmado há 18 min</div>
+              <div class="copy">Copiar cupom e abrir na loja</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="como-funciona">
+    <div class="wrap">
+      <h2 class="sec">Do produto ao desconto em três toques</h2>
+      <p class="lead">O ValidaCupom cruza as regras de cada cupom com o seu perfil e com o produto, e esconde o que não ia funcionar.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Compartilhe o produto</h3><p>No app do Mercado Livre ou da Shopee, toque em Compartilhar e escolha o ValidaCupom. Também dá para colar o link.</p></div>
+        <div class="step"><span class="n">2</span><h3>Veja só o que vale</h3><p>Valor mínimo, Pix ou cartão, Meli+, Shopee VIP e primeira compra são conferidos para você. Só aparecem cupons com 90% ou mais de confiança.</p></div>
+        <div class="step"><span class="n">3</span><h3>Copie e compre</h3><p>Um toque copia o código e abre a loja. Depois, conte se funcionou: seu voto ajusta a confiança do cupom para todo mundo.</p></div>
+      </div>
+      <div class="split">
+        <div class="note green"><h3>Lojas atendidas</h3><p>Mercado Livre e Shopee, no Brasil. Os cupons são atualizados automaticamente a partir de programas de afiliados e confirmados pelos votos dos usuários.</p></div>
+        <div class="note"><h3>Transparência</h3><p>O ValidaCupom participa de programas de afiliados e pode receber comissão quando você compra pelos links do app, sem nenhum custo extra para você. O ValidaCupom não é operado nem endossado pelo Mercado Livre ou pela Shopee.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACIDADE ============ -->
+<section data-page="privacidade" hidden>
+  <div class="band"><div class="wrap doc">
+    <h2>Política de Privacidade</h2>
+    <p class="meta">Última atualização: 26 de novembro de 2026</p>
+    <p>Esta política explica quais dados o aplicativo ValidaCupom trata, por quê e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
+
+    <div class="box"><b>Responsável (controlador):</b> Nelson Oliveira<br><b>Contato para privacidade:</b> <a href="mailto:nelsondaadm@gmail.com">nelsondaadm@gmail.com</a></div>
+
+    <h3>1. Dados que coletamos</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Dado</th><th>Para quê</th><th>Base legal</th></tr></thead>
+      <tbody>
+        <tr><td>Nome e e-mail</td><td>Criar e identificar a sua conta, enviar confirmação de cadastro e recuperação de senha</td><td>Execução de contrato</td></tr>
+        <tr><td>Senha</td><td>Entrar na conta. Guardada apenas de forma cifrada (hash) pelo serviço de autenticação; ninguém consegue lê-la</td><td>Execução de contrato</td></tr>
+        <tr><td>Perfil de elegibilidade: Meli+, Shopee VIP, forma de pagamento preferida e lojas da 1ª compra</td><td>Mostrar só os cupons que valem para você e sincronizar entre aparelhos</td><td>Execução de contrato</td></tr>
+        <tr><td>Votos "o cupom funcionou?"</td><td>Calcular a confiança de cada cupom e evitar votos repetidos</td><td>Legítimo interesse</td></tr>
+        <tr><td>Registros técnicos de acesso (endereço IP, data e hora, tipo de aparelho e navegador)</td><td>Segurança, prevenção de abuso e correção de erros</td><td>Legítimo interesse e Marco Civil da Internet</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>2. O que não guardamos</h3>
+    <ul>
+      <li><b>Links e textos analisados:</b> o link ou o texto que você compartilha é enviado para análise e descartado em seguida. Nos registros técnicos fica apenas a loja e o resultado da leitura, nunca o endereço do produto.</li>
+      <li><b>Área de transferência:</b> no Android, o app olha a área de transferência ao abrir só para oferecer a validação de um link de loja que você copiou. A leitura acontece no seu aparelho; apenas um código curto (hash) do link fica salvo nele, para não repetir a sugestão. Nada disso é enviado sem você tocar em "Validar agora".</li>
+      <li>Não usamos SDKs de anúncios, não traçamos perfil para publicidade e <b>não vendemos dados pessoais</b>.</li>
+    </ul>
+
+    <h3>3. Com quem compartilhamos</h3>
+    <ul>
+      <li><b>Supabase</b> (hospedagem do banco de dados, autenticação e funções do app), com servidores nos Estados Unidos. Essa transferência internacional se apoia no art. 33 da LGPD e no acordo de tratamento de dados (DPA) oferecido pelo fornecedor.</li>
+      <li><b>Google</b>, apenas se você escolher "Continuar com Google": o Google nos informa seu nome e e-mail para criar a conta.</li>
+      <li><b>Admitad</b> (rede de afiliados): é de onde o app recebe a lista de cupons. Nenhum dado seu é enviado à Admitad.</li>
+      <li><b>Lojas e programas de afiliados:</b> ao tocar em "Abrir na loja", você vai para o Mercado Livre ou a Shopee por um link de afiliado. A partir daí vale a política de privacidade da loja, que pode registrar que a visita veio do ValidaCupom.</li>
+      <li>Autoridades, quando houver obrigação legal ou ordem judicial.</li>
+    </ul>
+
+    <h3>4. Onde e por quanto tempo</h3>
+    <p>Conta, perfil e votos ficam guardados enquanto a sua conta existir. Ao excluir a conta, eles são apagados de forma definitiva, juntos. Registros técnicos de acesso são guardados por até 6 meses (prazo do Marco Civil da Internet) e depois descartados. No seu aparelho ficam a sessão de login e uma cópia do perfil para o app abrir rápido; tudo isso é apagado quando você sai da conta.</p>
+
+    <h3>5. Seus direitos</h3>
+    <p>Pela LGPD (art. 18), você pode pedir a qualquer momento: confirmação de que tratamos seus dados, acesso a eles, correção, anonimização ou exclusão, portabilidade, informação sobre com quem compartilhamos e revisão desta autorização. Escreva para <a href="mailto:nelsondaadm@gmail.com">nelsondaadm@gmail.com</a>; respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <p>Para excluir sua conta, veja a página <a href="#excluir-conta">Excluir conta</a>.</p>
+
+    <h3>6. Segurança</h3>
+    <p>As conexões são cifradas (HTTPS), o acesso ao banco é restrito por regras que deixam cada pessoa ver apenas os próprios dados, e as senhas nunca são guardadas em texto.</p>
+
+    <h3>7. Crianças</h3>
+    <p>O ValidaCupom é destinado a maiores de 18 anos, por envolver compras on-line.</p>
+
+    <h3>8. Mudanças nesta política</h3>
+    <p>Se esta política mudar, a data no topo será atualizada e, em mudanças importantes, avisaremos no app.</p>
+  </div></div>
+</section>
+
+<!-- ============ EXCLUIR CONTA ============ -->
+<section data-page="excluir-conta" hidden>
+  <div class="band"><div class="wrap doc">
+    <h2>Excluir sua conta do ValidaCupom</h2>
+    <p class="meta">Válido para o aplicativo ValidaCupom para Android.</p>
+
+    <h3>Como pedir</h3>
+    <ol>
+      <li>Envie um e-mail para <a href="mailto:nelsondaadm@gmail.com">nelsondaadm@gmail.com</a> a partir do endereço cadastrado na sua conta.</li>
+      <li>Use o assunto <b>Excluir minha conta</b>. Não precisa explicar o motivo.</li>
+      <li>Confirmamos o recebimento e concluímos a exclusão em até <b>15 dias</b>.</li>
+    </ol>
+
+    <h3>O que é apagado</h3>
+    <ul>
+      <li>Sua conta: nome, e-mail e senha cifrada.</li>
+      <li>Seu perfil de elegibilidade (Meli+, Shopee VIP, forma de pagamento e 1ª compra).</li>
+      <li>Todos os seus votos "o cupom funcionou?".</li>
+    </ul>
+    <p>A exclusão é definitiva e não pode ser desfeita.</p>
+
+    <h3>O que pode ser mantido</h3>
+    <p>Registros técnicos de acesso (endereço IP, data e hora) podem ser guardados por até 6 meses, como exige o Marco Civil da Internet, e são descartados depois.</p>
+    <p>Mais detalhes na <a href="#privacidade">Política de Privacidade</a>.</p>
+  </div></div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="brand">Valida<b>Cupom</b></span>
+    <a href="#privacidade">Política de Privacidade</a>
+    <a href="#excluir-conta">Excluir conta</a>
+    <span>Contato: <a href="mailto:nelsondaadm@gmail.com">nelsondaadm@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  // Rótulos das células para a tabela empilhada no celular.
+  for (const table of document.querySelectorAll('table.stack')) {
+    const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent)
+    for (const row of table.querySelectorAll('tbody tr')) [...row.cells].forEach((td, i) => (td.dataset.l = heads[i] ?? ''))
+  }
+  const pages = [...document.querySelectorAll('[data-page]')]
+  const links = [...document.querySelectorAll('[data-view]')]
+  const anchors = { 'como-funciona': 'inicio' }
+  const show = () => {
+    const hash = location.hash.replace('#', '') || 'inicio'
+    const page = pages.some((p) => p.dataset.page === hash) ? hash : anchors[hash] || 'inicio'
+    for (const p of pages) p.hidden = p.dataset.page !== page
+    for (const a of links) { if (a.dataset.view === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') }
+    document.title = page === 'privacidade' ? 'Privacidade · ValidaCupom' : page === 'excluir-conta' ? 'Excluir conta · ValidaCupom' : 'ValidaCupom'
+    if (anchors[hash]) document.getElementById(hash)?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }
+  window.addEventListener('hashchange', show)
+  show()
+}
+</script>
+</body>
+</html>
